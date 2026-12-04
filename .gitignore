@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Data, model weights and run outputs are never tracked (see data/README.md)
+data/*
+!data/README.md
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.nc
+*.nc4
+*.grib
+*.h5
+*.zarr/
+
+# Full-resolution figures (PDF, 300-dpi PNG) are regenerated, not tracked
+figures/full_resolution/
+*.pdf
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Secrets
+.env
+*.key
+*.pem

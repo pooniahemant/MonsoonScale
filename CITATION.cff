@@ -1,0 +1,98 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below. Please also cite Chandel et al. (2025), whose experimental design this work follows, the Y-Net paper and the data sets listed under references."
+title: "MonsoonScale: deep-learning downscaling of Indian summer monsoon rainfall"
+abstract: >-
+  MonsoonScale downscales daily ERA5 reanalysis predictors on a 1 degree grid to
+  daily rainfall on the 0.25 degree India Meteorological Department (IMD) grid
+  with a re-implementation of the Y-Net architecture. It provides reproducible
+  preprocessing without data leakage, training, inference and an evaluation of
+  point-wise skill, rainfall extremes, wet and dry spells, seasonal and
+  interannual variability and spatial structure, compared with interpolation
+  baselines.
+type: software
+authors:
+  - given-names: Hemant
+    family-names: Poonia
+    affiliation: "Indian Institute of Technology Gandhinagar"
+    orcid: "https://orcid.org/0009-0003-3613-9784"
+version: 0.1.0
+date-released: "2026-12-04"
+license: MIT
+repository-code: "https://github.com/Drought-JohnDoe/MonsoonScale"
+keywords:
+  - statistical downscaling
+  - deep learning
+  - Indian summer monsoon
+  - precipitation
+  - ERA5
+  - IMD gridded rainfall
+  - climate extremes
+references:
+  - type: conference-paper
+    title: "Climate downscaling using YNet: A deep convolutional network with skip connections and fusion"
+    authors:
+      - family-names: Liu
+        given-names: Yumin
+      - family-names: Ganguly
+        given-names: Auroop R.
+      - family-names: Dy
+        given-names: Jennifer
+    collection-title: "Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining"
+    year: 2020
+    start: 3145
+    end: 3153
+    doi: 10.1145/3394486.3403366
+  - type: article
+    title: "Deep Learning Based Statistical Downscaling for Enhanced Representation of Indian Monsoon Rainfall With Subseasonal Variability and Extremes"
+    authors:
+      - family-names: Chandel
+        given-names: Vikram S.
+        orcid: "https://orcid.org/0000-0003-1991-5596"
+      - family-names: Banerjee
+        given-names: Biplab
+      - family-names: Karmakar
+        given-names: Subhankar
+        orcid: "https://orcid.org/0000-0002-1132-1403"
+      - family-names: Ghosh
+        given-names: Subimal
+        orcid: "https://orcid.org/0000-0002-5722-1440"
+    journal: "Journal of Geophysical Research: Atmospheres"
+    volume: 130
+    issue: "19"
+    number: "e2025JD044167"
+    year: 2025
+    doi: 10.1029/2025JD044167
+    notes: "MonsoonScale's Y-Net configuration, train/test seasons and benchmark metrics follow this study."
+  - type: article
+    title: "Development of a new high spatial resolution (0.25 x 0.25 degree) long period (1901-2010) daily gridded rainfall data set over India and its comparison with existing data sets over the region"
+    authors:
+      - family-names: Pai
+        given-names: D. S.
+      - family-names: Sridhar
+        given-names: Latha
+      - family-names: Rajeevan
+        given-names: M.
+      - family-names: Sreejith
+        given-names: O. P.
+      - family-names: Satbhai
+        given-names: N. S.
+      - family-names: Mukhopadhyay
+        given-names: B.
+    journal: Mausam
+    volume: 65
+    issue: "1"
+    start: 1
+    end: 18
+    year: 2014
+  - type: article
+    title: "The ERA5 global reanalysis"
+    authors:
+      - family-names: Hersbach
+        given-names: Hans
+      - name: "et al."
+    journal: "Quarterly Journal of the Royal Meteorological Society"
+    volume: 146
+    start: 1999
+    end: 2049
+    year: 2020
+    doi: 10.1002/qj.3803

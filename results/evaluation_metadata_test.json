@@ -1,0 +1,123 @@
+{
+  "split": "test",
+  "seasons": [
+    1945,
+    1946,
+    1947,
+    1948,
+    1951,
+    1952,
+    1953,
+    1954,
+    1955,
+    1957,
+    1958,
+    1959,
+    1960,
+    1961,
+    1963,
+    1965,
+    1966,
+    1967,
+    1968,
+    1970,
+    1972,
+    1975,
+    1976,
+    1978,
+    1980,
+    1982,
+    1984,
+    1986,
+    1989,
+    1992,
+    1995,
+    1997,
+    2000,
+    2003,
+    2005,
+    2007,
+    2008,
+    2009,
+    2016,
+    2017
+  ],
+  "days": 4880,
+  "land_cells": 4954,
+  "active_days": 549,
+  "break_days": 857,
+  "imd_aimr_mean_mm": 859.7518310546875,
+  "imd_aimr_cov_percent": 9.239666938781738,
+  "imd_aimr_reported_by_chandel2025": {
+    "AIMR_mean": 856.44,
+    "AIMR_COV%": 9.26
+  },
+  "products": {
+    "ynet_tp": {
+      "type": "model",
+      "checkpoint": "ynet_tp_best.pt",
+      "epoch": 30,
+      "in_vars": [
+        "tp"
+      ],
+      "val_rmse": 13.231371865902167
+    },
+    "ynet_lean9": {
+      "type": "model",
+      "checkpoint": "ynet_lean9_best.pt",
+      "epoch": 33,
+      "in_vars": [
+        "tp",
+        "t2m",
+        "msl",
+        "u10",
+        "v10",
+        "u850",
+        "v850",
+        "u500",
+        "v500"
+      ],
+      "val_rmse": 12.847639862319784
+    },
+    "ERA5_1deg_bilinear": {
+      "type": "baseline",
+      "method": "bilinear"
+    },
+    "ERA5_1deg_bicubic": {
+      "type": "baseline",
+      "method": "bicubic"
+    }
+  },
+  "imd_index_means": {
+    "seasonal_total_mean": 859.7518920898438,
+    "wet_day_frequency_mean": 0.4594139029894703,
+    "R20mm_mean": 13.037696810658055,
+    "CDD_mean": 16.621502825999194,
+    "CWD_mean": 13.493686919660881,
+    "Rx1day_mean": 81.01105499267578,
+    "Rx5day_mean": 171.9692460755903,
+    "R95pTOT_mean": 212.29818725585938,
+    "R99pTOT_mean": 68.0050048828125
+  },
+  "region_cells": {
+    "Himalaya & hills (>1500 m)": 623,
+    "Northeast (lon \u2265 89\u00b0E)": 333,
+    "West coast & Ghats (8\u201321\u00b0N, \u226476\u00b0E)": 424,
+    "Core monsoon zone box": 2487,
+    "South peninsula (<18\u00b0N)": 630,
+    "North & northwest (>28\u00b0N)": 403,
+    "Other": 54
+  },
+  "threshold_reference": {
+    "split": "train",
+    "wet_day_mm": 1.0,
+    "percentiles": [
+      95,
+      99
+    ],
+    "land_mean_threshold_mm": {
+      "P95": 48.458961486816406,
+      "P99": 88.72552490234375
+    }
+  }
+}

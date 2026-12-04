@@ -1,0 +1,58 @@
+# MonsoonScale - smoke-test configuration on synthetic data (no real data needed).
+# Used by tests/test_smoke.py, examples/quickstart_synthetic.py and
+#   python scripts/reproduce_results.py --synthetic
+# Nothing produced with this file is a scientific result.
+base: evaluation.yaml
+
+paths:
+  data_root: outputs/synthetic/data
+  prepared_dir: outputs/synthetic/prepared
+  checkpoint_dir: outputs/synthetic/checkpoints
+  output_dir: outputs/synthetic
+  results_dir: outputs/synthetic/results
+  figures_dir: outputs/synthetic/figures
+
+splits:
+  train: [2001, 2002, 2003]
+  val: [2004]
+  test: [2005, 2006]
+
+synthetic:
+  n_lat: 8
+  n_lon: 9
+  seed: 0
+
+# training section (same keys as training.yaml), deliberately tiny
+run_name: synthetic_ynet
+in_vars: [tp, t2m, msl, u10, v10, u850, v850, u500, v500]
+model:
+  name: ynet
+  num_blocks: 3
+  features: 16
+  upsample_features: 8
+training:
+  epochs: 2
+  batch_size: 16
+  learning_rate: 1.0e-3
+  optimizer: adam
+  loss: masked_mse
+  clip_predictions_for_validation: true
+  num_workers: 0
+  deterministic: true
+  resume: false
+
+runtime:
+  device: cpu
+
+# evaluation section
+models:
+  _replace: true            # do not inherit the real-data models of evaluation.yaml
+  synthetic_ynet: synthetic_ynet_best.pt
+baselines:
+  _replace: true
+  ERA5_1deg_bilinear: bilinear
+primary_model: synthetic_ynet
+display_names:
+  synthetic_ynet: "Y-Net (synthetic demo)"
+indices:
+  threshold_reference_split: train

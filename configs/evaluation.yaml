@@ -1,0 +1,54 @@
+# MonsoonScale - evaluation configuration (held-out test seasons).
+base: default.yaml
+
+split: test
+batch_size: 15
+
+# Trained models to evaluate: label -> checkpoint file in paths.checkpoint_dir.
+# Checkpoints store their own input-channel list.
+models:
+  ynet_tp: ynet_tp_best.pt
+  ynet_lean9: ynet_lean9_best.pt
+
+# Reference-free baselines computed from the ERA5 1-degree precipitation input.
+baselines:
+  ERA5_1deg_bilinear: bilinear      # identical to the baseline in the original 05_test notebook
+  ERA5_1deg_bicubic: bicubic
+
+primary_model: ynet_lean9            # model shown in single-model figure panels
+
+display_names:
+  IMD: "IMD (observed)"
+  ynet_lean9: "Y-Net, 9 predictors"
+  ynet_tp: "Y-Net, precipitation only"
+  ERA5_1deg_bilinear: "ERA5 1° + bilinear"
+  ERA5_1deg_bicubic: "ERA5 1° + bicubic"
+
+indices:
+  wet_day_threshold_mm: 1.0
+  heavy_rain_threshold_mm: 20.0           # R20mm
+  # "self": each product's own wet-day percentile over the evaluation period
+  #         (the definition used in the original notebook and benchmark table).
+  # "reference": IMD wet-day percentile from the training seasons, applied to
+  #         every product (ETCCDI-style, no information from the test seasons).
+  percentiles: [95, 99]
+  threshold_reference_split: train
+
+regions:
+  # Core monsoon zone approximated by a box, as in the original notebook
+  # (Rajeevan et al., 2010 use a stepped polygon).
+  core_monsoon_zone: {lat: [18.0, 28.0], lon: [65.0, 88.0]}
+
+active_break:
+  region: core_monsoon_zone
+  sd_threshold: 1.0        # standardised CMZ rainfall above +1 SD (active) / below -1 SD (break)
+  min_spell_days: 3
+
+benchmark_tolerance:       # used by scripts/reproduce_results.py: |new - ref| <= absolute + relative * |ref|
+  absolute: 0.01           # mm/day, mm/season, days or %
+  relative: 1.0e-4         # CPU vs GPU inference changes seasonal totals by ~0.02 mm (0.002 %)
+
+figures:
+  formats: [pdf, png]
+  dpi: 300
+  web_width_px: 1600

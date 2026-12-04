@@ -1,0 +1,87 @@
+{
+  "monsoonscale_version": "0.1.0",
+  "python": "3.12.16",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.5.5",
+  "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+  "device": "cpu",
+  "preprocessing": "rebuilt",
+  "prepared_identical_to_reference": {
+    "X_train": true,
+    "X_val": true,
+    "X_test": true,
+    "y_train": true,
+    "y_val": true,
+    "y_test": true,
+    "month_train": true,
+    "month_val": true,
+    "month_test": true,
+    "dates_train": true,
+    "dates_val": true,
+    "dates_test": true,
+    "clim_mm": true,
+    "clim_norm": true,
+    "elev_norm": true,
+    "mask": true,
+    "norm_stats.json": true
+  },
+  "benchmark_vs_original_notebook": {
+    "reference": "results/reference/original_notebook_results_test.csv",
+    "tolerance": {
+      "absolute": 0.01,
+      "relative": 0.0001
+    },
+    "max_abs_diff": 0.02069091796875,
+    "within_tolerance": true,
+    "abs_diff": {
+      "ynet_tp": {
+        "RMSE": 4e-06,
+        "MAE": 1.4e-05,
+        "Bias_mean": 6.9e-05,
+        "Bias_SD": 0.000206,
+        "Bias_R95p": 0.001625,
+        "Bias_R20": 0.000232,
+        "Bias_active": 0.000208,
+        "Bias_break": 2.6e-05,
+        "AIMR_mean": 0.01532,
+        "AIMR_COV%": 0.000189
+      },
+      "ynet_lean9": {
+        "RMSE": 1.4e-05,
+        "MAE": 7.7e-05,
+        "Bias_mean": 7e-06,
+        "Bias_SD": 7e-05,
+        "Bias_R95p": 0.002499,
+        "Bias_R20": 0.000389,
+        "Bias_active": 1.1e-05,
+        "Bias_break": 0.000153,
+        "AIMR_mean": 0.020691,
+        "AIMR_COV%": 0.000309
+      },
+      "ERA5_1deg_bilinear": {
+        "RMSE": 0.0,
+        "MAE": 0.0,
+        "Bias_mean": 0.0,
+        "Bias_SD": 0.0,
+        "Bias_R95p": 0.0,
+        "Bias_R20": 0.0,
+        "Bias_active": 0.0,
+        "Bias_break": 0.0,
+        "AIMR_mean": 0.0,
+        "AIMR_COV%": 0.0
+      }
+    }
+  },
+  "figures": [
+    "fig01_predictors",
+    "fig02_architecture",
+    "fig03_samples",
+    "fig04_rmse_bias",
+    "fig05_extremes",
+    "fig06_variability",
+    "fig07_distributions",
+    "fig08_spatial_structure",
+    "overview_comparison"
+  ],
+  "elapsed_seconds": 392.6
+}

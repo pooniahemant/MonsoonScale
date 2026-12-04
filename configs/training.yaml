@@ -1,0 +1,25 @@
+# MonsoonScale - training configuration (Y-Net, 9 ERA5 predictors).
+# Reproduces the run "ynet_lean9". For the precipitation-only run use:
+#   python scripts/train.py --config configs/training.yaml --run-name ynet_tp --in-vars tp
+base: default.yaml
+
+run_name: ynet_lean9
+in_vars: [tp, t2m, msl, u10, v10, u850, v850, u500, v500]   # subset of data.variables, tp first
+
+model:
+  name: ynet
+  num_blocks: 15        # C: encoder blocks (2 conv each) and decoder blocks
+  features: 64          # D1: feature channels in encoder/decoder and fusion
+  upsample_features: 35 # D2: channels in the upsampling stage
+  # scale factor comes from data.scale_factor
+
+training:
+  epochs: 30            # the reference ynet_lean9 run was later extended to 50 (see docs/methodology.md)
+  batch_size: 15
+  learning_rate: 1.0e-4
+  optimizer: adam
+  loss: masked_mse      # MSE over IMD land cells, mm^2 day^-2
+  clip_predictions_for_validation: true
+  num_workers: 0
+  deterministic: false
+  resume: false         # continue from <run_name>_last.pt if it exists

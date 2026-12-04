@@ -1,0 +1,29 @@
+region,product,cells,obs_mean_mm_day,RMSE,mean_bias,temporal_r,R95pTOT_bias
+Himalaya & hills (>1500 m),ynet_tp,623,5.2601,10.0826,0.0062,0.3832,-153.2263
+Himalaya & hills (>1500 m),ynet_lean9,623,5.2601,9.8525,0.4516,0.4412,-142.6824
+Himalaya & hills (>1500 m),ERA5_1deg_bilinear,623,5.2601,11.1744,0.2803,0.3003,-102.6196
+Himalaya & hills (>1500 m),ERA5_1deg_bicubic,623,5.2601,11.7212,0.4300,0.2754,-73.9255
+Northeast (lon ≥ 89°E),ynet_tp,333,13.0027,17.5599,-0.5644,0.3843,-313.4088
+Northeast (lon ≥ 89°E),ynet_lean9,333,13.0027,16.8927,0.2092,0.4296,-324.9737
+Northeast (lon ≥ 89°E),ERA5_1deg_bilinear,333,13.0027,20.7968,2.6062,0.3142,-81.5465
+Northeast (lon ≥ 89°E),ERA5_1deg_bicubic,333,13.0027,22.2153,2.7117,0.2896,7.2865
+"West coast & Ghats (8–21°N, ≤76°E)",ynet_tp,424,11.0172,14.6689,-0.6584,0.5181,-292.0887
+"West coast & Ghats (8–21°N, ≤76°E)",ynet_lean9,424,11.0172,14.2388,0.0429,0.5500,-267.3578
+"West coast & Ghats (8–21°N, ≤76°E)",ERA5_1deg_bilinear,424,11.0172,17.2715,-1.8732,0.4123,-234.5548
+"West coast & Ghats (8–21°N, ≤76°E)",ERA5_1deg_bicubic,424,11.0172,17.4564,-1.7659,0.4020,-213.2167
+Core monsoon zone box,ynet_tp,2487,6.9417,12.5446,-0.4496,0.5112,-181.7342
+Core monsoon zone box,ynet_lean9,2487,6.9417,12.1536,0.0378,0.5510,-164.7593
+Core monsoon zone box,ERA5_1deg_bilinear,2487,6.9417,14.2431,0.2723,0.4245,-93.1686
+Core monsoon zone box,ERA5_1deg_bicubic,2487,6.9417,15.0343,0.2810,0.3983,-61.7071
+South peninsula (<18°N),ynet_tp,630,4.1834,8.5361,-0.1970,0.4094,-113.2249
+South peninsula (<18°N),ynet_lean9,630,4.1834,8.3400,-0.1218,0.4460,-108.9050
+South peninsula (<18°N),ERA5_1deg_bilinear,630,4.1834,9.6354,0.3503,0.3244,-72.8811
+South peninsula (<18°N),ERA5_1deg_bicubic,630,4.1834,9.8747,0.3016,0.3156,-63.1595
+North & northwest (>28°N),ynet_tp,403,5.1407,11.0172,-0.3170,0.4536,-152.9829
+North & northwest (>28°N),ynet_lean9,403,5.1407,10.7435,-0.0398,0.4913,-146.3180
+North & northwest (>28°N),ERA5_1deg_bilinear,403,5.1407,12.6197,0.7906,0.3920,-60.8004
+North & northwest (>28°N),ERA5_1deg_bicubic,403,5.1407,13.5173,0.9413,0.3676,-21.0226
+Other,ynet_tp,54,12.2583,16.8644,-0.5278,0.4609,-315.3406
+Other,ynet_lean9,54,12.2583,16.1721,0.2765,0.5220,-289.7654
+Other,ERA5_1deg_bilinear,54,12.2583,18.3333,0.2524,0.3994,-207.8930
+Other,ERA5_1deg_bicubic,54,12.2583,19.2532,0.4567,0.3703,-150.6397
