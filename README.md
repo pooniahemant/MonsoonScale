@@ -2,6 +2,8 @@
 
 **Deep-learning downscaling of Indian summer monsoon rainfall, evaluated for skill, extremes, variability and spatial structure.**
 
+[Project website and research summary](https://drought-johndoe.github.io/monsoonscale.html) · [Full results](docs/results.md) · [MIT license](LICENSE)
+
 ![Python 3.12 (tested)](https://img.shields.io/badge/python-3.12%20tested-3776AB)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
