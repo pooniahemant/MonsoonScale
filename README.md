@@ -2,12 +2,12 @@
 
 **Deep-learning downscaling of Indian summer monsoon rainfall, evaluated for skill, extremes, variability and spatial structure.**
 
-[Project website and research summary](https://drought-johndoe.github.io/monsoonscale.html) · [Full results](docs/results.md) · [MIT license](LICENSE)
+[Project website and research summary](https://pooniahemant.github.io/monsoonscale.html) · [Full results](docs/results.md) · [MIT license](LICENSE)
 
 ![Python 3.12 (tested)](https://img.shields.io/badge/python-3.12%20tested-3776AB)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
-![tests](https://github.com/Drought-JohnDoe/MonsoonScale/actions/workflows/tests.yml/badge.svg)
+![tests](https://github.com/pooniahemant/MonsoonScale/actions/workflows/tests.yml/badge.svg)
 
 MonsoonScale maps daily ERA5 reanalysis predictors on a 1° grid to daily rainfall on the 0.25° grid of the India Meteorological Department (IMD) gridded rainfall analysis. The network is a re-implementation of **Y-Net** ([Liu, Ganguly & Dy, 2020](#references)), and the experimental design is inspired by and follows [Chandel et al. (2025)](#relation-to-chandel-et-al-2025). It is trained on 40 monsoon seasons (June–September) and tested on 40 different seasons between 1945 and 2017.
 
@@ -99,7 +99,7 @@ What is different: MonsoonScale is an **independent re-implementation**, not the
 ## Installation
 
 ```bash
-git clone https://github.com/Drought-JohnDoe/MonsoonScale.git
+git clone https://github.com/pooniahemant/MonsoonScale.git
 cd MonsoonScale
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[viz,test]"          # or: pip install -r requirements.txt
